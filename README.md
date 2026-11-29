@@ -13,20 +13,16 @@ This project is a fork of [EasyReforge](https://github.com/Zuntan03/EasyReforge)
 - 新規インストール後に起動しない問題への対策
 - reForge本体を最新にアップデート、バージョン固定なし（バージョン指定方法も提供）
 - 拡張機能を最新にアップデート、バージョン固定なし
-- Potable Gitを2.48.1から2.53.0.2にアップデート
-- Pyhton (venv) を3.10.6から3.10.11にアップデート
+- Potable Gitを2.48.1から2.56.1にアップデート
+- Pyhton (venv) を3.10.6から3.12.16にアップデート
 - PyTorchを2.7.1から2.9.1にアップデート, Triton, Sageattentionもそれに対応するものにアップデート
-- 拡張機能stable-diffusion-webui-wd14-taggerをBocchi-Chan2023版から~~67372a版~~[hirorohi03版](https://github.com/hirorohi03/stable-diffusion-webui-wd14-tagger)に変更
+- 拡張機能stable-diffusion-webui-wd14-taggerをBocchi-Chan2023版から[hirorohi03版](https://github.com/hirorohi03/stable-diffusion-webui-wd14-tagger)に変更
 - 拡張機能を追加
 	- [sd-webui-prompt-all-in-one](https://github.com/Physton/sd-webui-prompt-all-in-one)
 	- [model-keyword](https://github.com/mix1009/model-keyword)
 	- [sd-webui-cutoff](https://github.com/hnmr293/sd-webui-cutoff)
 	- [sd-webui-enable-checker](https://github.com/shirayu/sd-webui-enable-checker)
  	- [sd-webui-forge-spectrum](https://github.com/hirorohi03/sd-webui-forge-spectrum)
-- ~~SpectrumのStable Diffusion WebUI Forge Neoでの実装であるSpectrum Integrated (sd_forge_spectrum) を追加（reForge本体に実装されるまでの暫定措置）~~<BR>
-**→ Sepectrumを使用する場合は[sd-webui-forge-spectrum](https://github.com/hirorohi03/sd-webui-forge-spectrum)を使用してください**
-- ~~標準バッチの起動オプション変更（`--cuda-malloc --cuda-stream --skip-torch-cuda-test --use-sage-attention`）~~<BR>
-**→ 環境によっては黒画像が生成されてしまうという報告があったためオプションなしに戻しました**
 - reForge本体のソースコードパッチによるControlNet Preprocessorの削除
     - inpaint_only_noobai_xl+lama
 	- inpaint_only_noobai_xl
@@ -90,6 +86,18 @@ reForge本体の**コミットハッシュ値**は、下図を参考にして[re
 ## 最近の更新内容
 
 - **更新で編集したスタイルが巻き戻った場合は、`stable-diffusion-webui-reForge\sytles.csv` の横にある日付付きバックアップファイルからコピペして復元してください。**
+
+### 2026/11/29
+
+- 追加
+    - 新規インストールまたはvenv再構築時にuvを使うようにしました。
+        - システムにuv 0.13.10以上がインストール済みの場合はそちらを利用します。
+        - uv 0.13.10以上が未インストールの場合は、`EasyTools\uv\env` にキャッシュ等を含めてuv環境をセットアップします。
+        - venv構築、およびPyTorch, SageAttention, triton-windows, requirements_versions.txtのインストールにuvを使用します。
+        - reForge本体はuv非対応のため、reForgeによるPythonパッケージ操作はpipが使用されます。
+- 更新
+    - venvを新規構築または再構築する際のPythonのバージョンを3.10.11から3.12.16に更新しました。
+        - 既存のvenvが存在する場合は何もしません。Pythonをバージョンアップしたい場合は手動で `stable-diffusion-webui-reForge\venv` を削除してからreForgeを起動してください。
 
 ### 2026/6/8
 

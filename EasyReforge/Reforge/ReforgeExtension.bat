@@ -1,5 +1,7 @@
 @echo off
 chcp 65001 > NUL
+
+set REFORGE_BRANCH_NAME=%~1
 set EASY_TOOLS=%~dp0..\..\EasyTools
 set GITHUB_CLONE_OR_PULL=%EASY_TOOLS%\Git\GitHub_CloneOrPull.bat
 set CURL_CMD=C:\Windows\System32\curl.exe -kL
@@ -10,24 +12,68 @@ if not exist ..\extensions-backup\ (
 	mkdir ..\extensions-backup
 )
 
+if %REFORGE_BRANCH_NAME%==main-pre-newbackend (
+    @REM https://github.com/adieyal/sd-dynamic-prompts
+    call %GITHUB_CLONE_OR_PULL% adieyal sd-dynamic-prompts
+    if %ERRORLEVEL% neq 0 ( popd & exit /b 1 )
+
+    @REM https://github.com/Bing-su/adetailer
+    call %GITHUB_CLONE_OR_PULL% Bing-su adetailer
+    if %ERRORLEVEL% neq 0 ( popd & exit /b 1 )
+    call :MOVE_TO_BACKUP ADetailer-reForge
+
+    @REM https://github.com/Haoming02/sd-forge-couple
+    call %GITHUB_CLONE_OR_PULL% Haoming02 sd-forge-couple
+    if %ERRORLEVEL% neq 0 ( popd & exit /b 1 )
+    call :MOVE_TO_BACKUP sd-forge-couple-reforge
+
+    @REM https://github.com/zixaphir/Stable-Diffusion-Webui-Civitai-Helper
+    call %GITHUB_CLONE_OR_PULL% zixaphir Stable-Diffusion-Webui-Civitai-Helper
+    if %ERRORLEVEL% neq 0 ( popd & exit /b 1 )
+
+    @REM https://github.com/hnmr293/sd-webui-cutoff
+    call %GITHUB_CLONE_OR_PULL% hnmr293 sd-webui-cutoff
+    if %ERRORLEVEL% neq 0 ( popd & exit /b 1 )
+
+    @REM https://github.com/shirayu/sd-webui-enable-checker
+    call %GITHUB_CLONE_OR_PULL% shirayu sd-webui-enable-checker
+    if %ERRORLEVEL% neq 0 ( popd & exit /b 1 )
+) else (
+    @REM https://github.com/abzaloff/sd-dynamic-prompts
+    call %GITHUB_CLONE_OR_PULL% abzaloff sd-dynamic-prompts
+    if %ERRORLEVEL% neq 0 ( popd & exit /b 1 )
+    uv pip install send2trash==2.1.0
+    if %ERRORLEVEL% neq 0 ( popd & exit /b 1 )
+    uv pip install dynamicprompts~=0.31.0
+    if %ERRORLEVEL% neq 0 ( popd & exit /b 1 )
+
+    @REM https://github.com/Panchovix/ADetailer-reForge
+    call %GITHUB_CLONE_OR_PULL% Panchovix ADetailer-reForge
+    if %ERRORLEVEL% neq 0 ( popd & exit /b 1 )
+    call :MOVE_TO_BACKUP adetailer
+
+    @REM https://github.com/Panchovix/sd-forge-couple-reforge
+    call %GITHUB_CLONE_OR_PULL% Panchovix sd-forge-couple-reforge
+    if %ERRORLEVEL% neq 0 ( popd & exit /b 1 )
+    call :MOVE_TO_BACKUP sd-forge-couple
+
+    @REM https://github.com/Panchovix/Stable-Diffusion-Webui-Civitai-Helper
+    call %GITHUB_CLONE_OR_PULL% Panchovix Stable-Diffusion-Webui-Civitai-Helper
+    if %ERRORLEVEL% neq 0 ( popd & exit /b 1 )
+
+    @REM https://github.com/hnmr293/sd-webui-cutoff
+    call :MOVE_TO_BACKUP sd-webui-cutoff
+
+    @REM https://github.com/shirayu/sd-webui-enable-checker
+    call :MOVE_TO_BACKUP sd-webui-enable-checker
+)
+
 @REM https://github.com/DominikDoom/a1111-sd-webui-tagcomplete
 call %GITHUB_CLONE_OR_PULL% DominikDoom a1111-sd-webui-tagcomplete
 if %ERRORLEVEL% neq 0 ( popd & exit /b 1 )
 
-@REM https://github.com/Bing-su/adetailer
-call %GITHUB_CLONE_OR_PULL% Bing-su adetailer
-if %ERRORLEVEL% neq 0 ( popd & exit /b 1 )
-
 @REM https://github.com/Panchovix/reForge-Sigmas_merge
 call %GITHUB_CLONE_OR_PULL% Panchovix reForge-Sigmas_merge
-if %ERRORLEVEL% neq 0 ( popd & exit /b 1 )
-
-@REM https://github.com/adieyal/sd-dynamic-prompts
-call %GITHUB_CLONE_OR_PULL% adieyal sd-dynamic-prompts
-if %ERRORLEVEL% neq 0 ( popd & exit /b 1 )
-
-@REM https://github.com/Haoming02/sd-forge-couple
-call %GITHUB_CLONE_OR_PULL% Haoming02 sd-forge-couple
 if %ERRORLEVEL% neq 0 ( popd & exit /b 1 )
 
 @REM https://github.com/blue-pen5805/sdweb-easy-generate-forever
@@ -57,7 +103,6 @@ call %GITHUB_CLONE_OR_PULL% hako-mikan sd-webui-lora-block-weight
 if %ERRORLEVEL% neq 0 ( popd & exit /b 1 )
 
 @REM https://github.com/hako-mikan/sd-webui-negpip
-@REM b054b92b0fec3b6a65c172aeae3adf45ce87949c
 call %GITHUB_CLONE_OR_PULL% hako-mikan sd-webui-negpip
 if %ERRORLEVEL% neq 0 ( popd & exit /b 1 )
 
@@ -68,14 +113,6 @@ if %ERRORLEVEL% neq 0 ( popd & exit /b 1 )
 @REM https://github.com/nihedon/sd-webui-weight-helper
 call %GITHUB_CLONE_OR_PULL% nihedon sd-webui-weight-helper
 if %ERRORLEVEL% neq 0 ( popd & exit /b 1 )
-
-@REM https://github.com/zixaphir/Stable-Diffusion-Webui-Civitai-Helper
-call %GITHUB_CLONE_OR_PULL% zixaphir Stable-Diffusion-Webui-Civitai-Helper
-if %ERRORLEVEL% neq 0 ( popd & exit /b 1 )
-
-@REM https://github.com/67372a/stable-diffusion-webui-wd14-tagger
-@REM call %GITHUB_CLONE_OR_PULL% 67372a stable-diffusion-webui-wd14-tagger
-@REM if %ERRORLEVEL% neq 0 ( popd & exit /b 1 )
 
 @REM https://github.com/hirorohi03/stable-diffusion-webui-wd14-tagger
 call %GITHUB_CLONE_OR_PULL% hirorohi03 stable-diffusion-webui-wd14-tagger
@@ -95,14 +132,6 @@ if %ERRORLEVEL% neq 0 ( popd & exit /b 1 )
 
 @REM https://github.com/mix1009/model-keyword
 call %GITHUB_CLONE_OR_PULL% mix1009 model-keyword
-if %ERRORLEVEL% neq 0 ( popd & exit /b 1 )
-
-@REM https://github.com/hnmr293/sd-webui-cutoff
-call %GITHUB_CLONE_OR_PULL% hnmr293 sd-webui-cutoff
-if %ERRORLEVEL% neq 0 ( popd & exit /b 1 )
-
-@REM https://github.com/shirayu/sd-webui-enable-checker
-call %GITHUB_CLONE_OR_PULL% shirayu sd-webui-enable-checker
 if %ERRORLEVEL% neq 0 ( popd & exit /b 1 )
 
 @REM https://github.com/hirorohi03/sd-webui-forge-spectrum

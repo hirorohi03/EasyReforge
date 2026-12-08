@@ -24,5 +24,10 @@ git reset --hard origin/main
 if %ERRORLEVEL% neq 0 ( pause & popd & exit /b 1 )
 popd
 
-call %~dp0EasyReforge\Setup.bat
+if exist %~dp0stable-diffusion-webui-reForge\comfy\ (
+    set REFORGE_BRANCH_NAME=main
+) else (
+    set REFORGE_BRANCH_NAME=main-pre-newbackend
+)
+call %~dp0EasyReforge\Setup.bat %REFORGE_BRANCH_NAME%
 if %ERRORLEVEL% neq 0 ( exit /b 1 )

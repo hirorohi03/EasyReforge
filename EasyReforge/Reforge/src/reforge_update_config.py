@@ -16,6 +16,7 @@ class ReforgeConfig:
             "0.1.4": self.update_0_1_4,
             "0.1.5": self.update_0_1_5,
             "0.2.6": self.update_0_2_6,
+            "0.3.0": self.update_0_3_0,
         }
         self.styles_csv_path = os.path.join(os.path.dirname(cfg_path), "styles.csv")
 
@@ -135,6 +136,17 @@ class ReforgeConfig:
             cfg["enable_checker_custom_color_dropdown_disable"] = "#636363"
             cfg["enable_checker_custom_color_zero_weihgt"] = "#636363"
             cfg["enable_checker_custom_color_invalid_additional_networks"] = "#ed9797"
+
+    def update_0_3_0(self, cfg):
+        cfg["easy_reforge_config_version"] = "0.3.1"
+
+        cfg["tac_maxResults"] = "10" # Tag Autocomplete Maximum results
+
+        cfg["disabled_extensions"] = [
+            "model-keyword",
+        ]
+
+        self.backup_styles_csv()
 
 if __name__ == "__main__":
     forge_config = ReforgeConfig(sys.argv[1])

@@ -1,5 +1,7 @@
 @echo off
 chcp 65001 > NUL
+
+set REFORGE_BRANCH_NAME=%~1
 set CURL_CMD=C:\Windows\System32\curl.exe -kL
 set EASY_TOOLS=%~dp0..\..\EasyTools
 set GITHUB_CLONE_OR_PULL=%EASY_TOOLS%\Git\GitHub_CloneOrPull.bat
@@ -13,7 +15,7 @@ set /p REFORGE_VERSION=<"%~dp0..\Reforge_Version.txt"
 pushd %~dp0..\..
 
 @REM https://github.com/Panchovix/stable-diffusion-webui-reForge
-call %GITHUB_CLONE_OR_PULL% Panchovix stable-diffusion-webui-reForge main %REFORGE_VERSION%
+call %GITHUB_CLONE_OR_PULL% Panchovix stable-diffusion-webui-reForge %REFORGE_BRANCH_NAME% %REFORGE_VERSION%
 if %ERRORLEVEL% neq 0 ( popd & exit /b 1 )
 
 popd
@@ -29,19 +31,36 @@ if not exist venv (
 call venv\Scripts\activate.bat
 if %ERRORLEVEL% neq 0 ( popd & exit /b 1 )
 
-echo uv pip install -qq -U pip setuptools==69.5.1 wheel
-uv pip install -qq -U pip setuptools==69.5.1 wheel
-if %ERRORLEVEL% neq 0 ( pause & popd & exit /b 1 )
-
-@REM https://github.com/woct0rdho/SageAttention/releases
 @REM https://github.com/woct0rdho/triton-windows/releases
-echo uv pip install -qq torch==2.9.1 torchvision --index-url https://download.pytorch.org/whl/cu128
-uv pip install -qq torch==2.9.1 torchvision --index-url https://download.pytorch.org/whl/cu128
-if %ERRORLEVEL% neq 0 ( pause & popd & exit /b 1 )
+@REM https://github.com/triton-lang/triton-windows/releases
+@REM https://github.com/woct0rdho/SageAttention/releases
 
-echo uv pip install -qq triton-windows==3.5.1.post24
-uv pip install -qq triton-windows==3.5.1.post24
-if %ERRORLEVEL% neq 0 ( pause & popd & exit /b 1 )
+if %REFORGE_BRANCH_NAME%==main-pre-newbackend (
+    echo uv pip install -qq torch==2.9.1 torchvision --index-url https://download.pytorch.org/whl/cu128
+    uv pip install -qq torch==2.9.1 torchvision --index-url https://download.pytorch.org/whl/cu128
+    if %ERRORLEVEL% neq 0 ( pause & popd & exit /b 1 )
+
+    echo uv pip install -qq triton-windows==3.5.1.post24
+    uv pip install -qq triton-windows==3.5.1.post24
+    if %ERRORLEVEL% neq 0 ( pause & popd & exit /b 1 )
+
+    echo uv pip install -qq https://github.com/woct0rdho/SageAttention/releases/download/v2.2.0-windows.post4/sageattention-2.2.0+cu128torch2.9.0andhigher.post4-cp39-abi3-win_amd64.whl
+    uv pip install -qq https://github.com/woct0rdho/SageAttention/releases/download/v2.2.0-windows.post4/sageattention-2.2.0+cu128torch2.9.0andhigher.post4-cp39-abi3-win_amd64.whl
+    if %ERRORLEVEL% neq 0 ( pause & popd & exit /b 1 )
+
+) else (
+    echo uv pip install -qq torch==2.15.0 torchvision --index-url https://download.pytorch.org/whl/cu134
+    uv pip install -qq torch==2.15.0 torchvision --index-url https://download.pytorch.org/whl/cu134
+    if %ERRORLEVEL% neq 0 ( pause & popd & exit /b 1 )
+
+    echo uv pip install -qq triton-windows==3.9.0.post30
+    uv pip install -qq triton-windows==3.9.0.post30
+    if %ERRORLEVEL% neq 0 ( pause & popd & exit /b 1 )
+
+    echo uv pip install -qq https://github.com/woct0rdho/SageAttention/releases/download/v2.2.0-windows.post6/sageattention-2.2.0+cu130torch2.10.0andhigher.post6-cp310-abi3-win_amd64.whl
+    uv pip install -qq https://github.com/woct0rdho/SageAttention/releases/download/v2.2.0-windows.post6/sageattention-2.2.0+cu130torch2.10.0andhigher.post6-cp310-abi3-win_amd64.whl
+    if %ERRORLEVEL% neq 0 ( pause & popd & exit /b 1 )
+)
 
 set "TRITON_CACHE=C:\Users\%USERNAME%\.triton\cache"
 set "TORCH_INDUCTOR_TEMP=C:\Users\%USERNAME%\AppData\Local\Temp\torchinductor_%USERNAME%"
@@ -57,11 +76,6 @@ echo rmdir /S /Q "%TORCH_INDUCTOR_TEMP%"
 rmdir /S /Q "%TORCH_INDUCTOR_TEMP%"
 @REM if %ERRORLEVEL% neq 0 ( pause & exit /b 1 )
 :EASY_TORCH_INDUCTOR_TEMP_NOT_FOUND
-
-@REM https://github.com/woct0rdho/SageAttention/releases/download/v2.1.1-windows/sageattention-2.1.1+cu128torch2.7.1-cp310-cp310-win_amd64.whl
-echo uv pip install -qq https://github.com/woct0rdho/SageAttention/releases/download/v2.2.0-windows.post4/sageattention-2.2.0+cu128torch2.9.0andhigher.post4-cp39-abi3-win_amd64.whl
-uv pip install -qq https://github.com/woct0rdho/SageAttention/releases/download/v2.2.0-windows.post4/sageattention-2.2.0+cu128torch2.9.0andhigher.post4-cp39-abi3-win_amd64.whl
-if %ERRORLEVEL% neq 0 ( pause & popd & exit /b 1 )
 
 @REM set LLAMA_CPP_WHL=llama_cpp_python-0.3.4-cp310-cp310-win_amd64.whl
 @REM if exist %LLAMA_CPP_WHL% ( goto :LLAMA_CPP_INSTALLED )

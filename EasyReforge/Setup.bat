@@ -1,13 +1,15 @@
 @echo off
 chcp 65001 > NUL
 
-call %~dp0Reforge\Reforge.bat
+set REFORGE_BRANCH_NAME=%~1
+
+call %~dp0Reforge\Reforge.bat %REFORGE_BRANCH_NAME%
 if %ERRORLEVEL% neq 0 ( exit /b 1 )
 
-call %~dp0Reforge\ReforgeExtension.bat
+call %~dp0Reforge\ReforgeExtension.bat %REFORGE_BRANCH_NAME%
 if %ERRORLEVEL% neq 0 ( exit /b 1 )
 
-call %~dp0Reforge\ReforgeLink.bat
+call %~dp0Reforge\ReforgeLink.bat %REFORGE_BRANCH_NAME%
 if %ERRORLEVEL% neq 0 ( exit /b 1 )
 
 if exist %~dp0vc_redist.x64.exe ( goto :EXIST_VC_REDIST_X64 )

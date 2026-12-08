@@ -1,5 +1,7 @@
 @echo off
 chcp 65001 > NUL
+
+set REFORGE_BRANCH_NAME=%~1
 set EASY_TOOLS=%~dp0..\..\EasyTools
 set JUNCTION=%EASY_TOOLS%\Link\Junction.bat
 
@@ -19,6 +21,11 @@ if %ERRORLEVEL% neq 0 ( popd & exit /b 1 )
 
 call %JUNCTION% models\Stable-diffusion ..\Model\Stable-diffusion
 if %ERRORLEVEL% neq 0 ( popd & exit /b 1 )
+
+if %REFORGE_BRANCH_NAME%==main (
+    call %JUNCTION% models\text_encoders ..\Model\text_encoders
+    if %ERRORLEVEL% neq 0 ( popd & exit /b 1 )
+)
 
 call %JUNCTION% models\VAE ..\Model\VAE
 if %ERRORLEVEL% neq 0 ( popd & exit /b 1 )

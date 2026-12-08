@@ -6,7 +6,7 @@ set "PROJECT_SETUP_BAT=%~dp0%PROJECT_NAME%\Setup.bat"
 set "PROJECT_MODEL_DOWNLOAD_BAT=%~dp0Download\NoobAiEpsilonPred_Minimum.bat"
 
 set PROJECT_URL=https://github.com/hirorohi03/%PROJECT_NAME%
-set PROJECT_BRANCH=main
+set PROJECT_BRANCH=dev
 set "PROJECT_DIR=%~dp0."
 set "EASY_TOOLS_DIR=%~dp0EasyTools"
 
@@ -55,6 +55,14 @@ if exist %~dp0stable-diffusion-webui-reForge\ (
 	echo "%~dp0stable-diffusion-webui-reForge がすでに存在します。別のフォルダにインストールしてください。"
 	pause & exit /b 1
 )
+
+echo "reForge本体は2026/12/7に大規模更新されv2になりました。"
+echo "- reForge v2：Anima以降の最新モデルに対応、既存の拡張機能との互換性が低い"
+echo "- reForge v1：SD1/SD2/SDXLにのみ対応、2026/12/7以降は機能追加なし"
+echo.
+echo "reForge v2をインストールします。よろしいですか？ [y/n]（空欄なら y）"
+echo "> reForge v1をインストールする場合は n と入力してください。"
+set /p NEWREOFORGE_YES_OR_NO=
 
 echo "未成年の方は利用できません。"
 echo "動作に必要なモデルなどをダウンロードします。よろしいですか？ [y/n]（空欄なら y）"
@@ -109,7 +117,12 @@ if %ERRORLEVEL% neq 0 ( exit /b 1 )
 call :INIT_REPO %PROJECT_DIR% %PROJECT_URL% %PROJECT_BRANCH%
 if %ERRORLEVEL% neq 0 ( exit /b 1 )
 
-call %PROJECT_SETUP_BAT%
+if /i not "%NEWREOFORGE_YES_OR_NO%" == "n" (
+    set REFORGE_BRANCH_NAME=main
+) else (
+    set REFORGE_BRANCH_NAME=main-pre-newbackend
+)
+call %PROJECT_SETUP_BAT% %REFORGE_BRANCH_NAME%
 if %ERRORLEVEL% neq 0 ( exit /b 1 )
 
 if /i "%DOWNLOAD_MODEL_YES_OR_NO%" == "n" ( goto :FINALIZE )

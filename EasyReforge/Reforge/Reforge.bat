@@ -60,6 +60,10 @@ if %REFORGE_BRANCH_NAME%==main-pre-newbackend (
     echo uv pip install -qq https://github.com/woct0rdho/SageAttention/releases/download/v2.2.0-windows.post6/sageattention-2.2.0+cu130torch2.10.0andhigher.post6-cp310-abi3-win_amd64.whl
     uv pip install -qq https://github.com/woct0rdho/SageAttention/releases/download/v2.2.0-windows.post6/sageattention-2.2.0+cu130torch2.10.0andhigher.post6-cp310-abi3-win_amd64.whl
     if %ERRORLEVEL% neq 0 ( pause & popd & exit /b 1 )
+
+    echo uv pip install -qq nvidia-vfx
+    uv pip install -qq nvidia-vfx
+    if %ERRORLEVEL% neq 0 ( pause & popd & exit /b 1 )
 )
 
 set "TRITON_CACHE=C:\Users\%USERNAME%\.triton\cache"

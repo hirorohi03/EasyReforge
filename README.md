@@ -1,91 +1,208 @@
-﻿# EasyReforge-Next
+﻿<div align="center">
+
+# EasyReforge-Next
+
+[Stable Diffusion WebUI reForge](https://github.com/Panchovix/stable-diffusion-webui-reForge) をコアとした画像生成環境の１クリックインストーラー
+
+**Windows** 用 🔹 Nvidia GPU（GeForce RTX 20/GTX 16シリーズ以降）対応
+
+</div>
+
+---
 
 This project is a fork of [EasyReforge](https://github.com/Zuntan03/EasyReforge).<BR>
 本プロジェクトはZuntan03氏の[EasyReforge](https://github.com/Zuntan03/EasyReforge)をベースにしたforkです。
 
-解説記事<BR>
-[EasyReforge-Nextを公開しました（EasyReforgeのfork）](https://note.com/hirorohi03/n/nb8d3a31b3548)
+📋 リリース当時の解説記事：[「2026年3月25日 EasyReforge-Nextを公開しました」](https://note.com/hirorohi03/n/nb8d3a31b3548)
 
-## オリジナルのEasyReforgeからの変更点
+---
 
-基本的な仕様はEasyReforgeを受け継いでいますが、**reForge本体と拡張機能のバージョンを指定、固定しない**ことが最大の違いです。<BR>
-以下に違いを箇条書きします。
-- 新規インストール後に起動しない問題への対策
-- reForge本体を最新にアップデート、バージョン固定なし（バージョン指定方法も提供）
+> [!IMPORTANT]
+> EasyReforge-Nextのコアである[Stable Diffusion WebUI reForge](https://github.com/Panchovix/stable-diffusion-webui-reForge)は、2026年12月7日にv1からv2に大幅更新されました。
+> 本パッケージはv1またはv2の好きな方に**随時切り替えて**利用することができます。
+> - v1: [main-pre-newbackendブランチ](https://github.com/Panchovix/stable-diffusion-webui-reForge/tree/main-pre-newbackend)
+>     - 旧Forgeを発展させたバックエンド + Gradio 3.41.2
+>     - SD1/SD2/SDXLのみをサポート
+>     - 2026年12月7日のmainブランチの状態を維持
+>     - 拡張機能は従来のまま
+> - v2: [mainブランチ](https://github.com/Panchovix/stable-diffusion-webui-reForge/tree/main)
+>     - 最新のComfyUIから取り込んだバックエンド + Gradio 4.40.0
+>     - SD1/SD2/SDXLはv1の処理を維持
+>     - Anima, Krea2, MOSS-Image, MiniMax-H3等の新しいモデルをサポート
+>     - 拡張機能の互換性は低下、v2用に変更・削除（詳細は[インストールされる拡張機能](#-インストールされる拡張機能)）
+>
+> 📋 v2の解説記事：[「reForgeがDevブランチで最新モデル対応など大規模更新したので調べてみた」](https://note.com/hirorohi03/n/n6cd701bfe6d7)
+
+> [!IMPORTANT]
+> **2026年12月9日18時以前からEasyReforge-Nextを使用している方へ**
+> - 2026年12月6日以前に新規インストールまたは `Update.bat` で更新された場合
+>     - 既存環境はv1です。更新する場合は[更新方法](#-更新方法)をよくお読みください。
+> - 2026年12月7日～12月9日18時に新規インストールまたは `Update.bat` で更新された場合
+>     - [既知の制限事項](#%EF%B8%8F-既知の制限事項)をお読みください。
+> - 2026年11月29日以前に新規インストールされた場合
+>     - 既存venvはPython 3.10のためv2では非推奨です。v2を使用する場合はエクスプローラー等で一旦 `stable-diffusion-webui-reForge\venv` を削除してください。
+
+## 📋 目次
+
+- [オリジナルのEasyReforgeからの変更点](#-オリジナルのEasyReforgeからの変更点)
+- [インストールされる拡張機能](#-インストールされる拡張機能)
+- [動作要件](#%EF%B8%8F-動作要件)
+- [インストール方法](#%EF%B8%8F-インストール方法)
+- [起動方法](#-起動方法)
+- [使用方法](#%EF%B8%8F-使用方法)
+- [更新方法](#-更新方法)
+- [更新履歴](#-更新履歴)
+- [既知の制限事項](#%EF%B8%8F-既知の制限事項)
+- [問い合わせ](#-問い合わせ)
+- [開発・クレジット](#-開発クレジット)
+- [免責事項・ライセンス](#%EF%B8%8F-免責事項ライセンス)
+
+## 💕 オリジナルのEasyReforgeからの変更点
+
+基本的な仕様はEasyReforgeを受け継いでいますが、**reForge本体と拡張機能のバージョンを指定、固定しない**ことが最大の違いです。以下に違いを箇条書きします。
+- reForge本体を最新にアップデート、バージョン固定なし（ユーザー任意でのバージョン固定も可能）
 - 拡張機能を最新にアップデート、バージョン固定なし
-- Potable Gitを2.48.1から2.56.1にアップデート
+- Potable Gitを2.48.1から2.56.1.2にアップデート
 - Pyhton (venv) を3.10.6から3.12.16にアップデート
-- PyTorchを2.7.1から2.9.1にアップデート, Triton, Sageattentionもそれに対応するものにアップデート
-- 拡張機能stable-diffusion-webui-wd14-taggerをBocchi-Chan2023版から[hirorohi03版](https://github.com/hirorohi03/stable-diffusion-webui-wd14-tagger)に変更
-- 拡張機能を追加
+- PyTorchを2.7.1+cu128からアップデート、TritonとSageattentionもそれぞれ対応するものにアップデート
+    - v1: PyTorch 2.9.1+cu128
+	- v2: PyTorch 2.15.0+cu134
+- 拡張機能を追加・変更（以下はv1用）
 	- [sd-webui-prompt-all-in-one](https://github.com/Physton/sd-webui-prompt-all-in-one)
 	- [model-keyword](https://github.com/mix1009/model-keyword)
 	- [sd-webui-cutoff](https://github.com/hnmr293/sd-webui-cutoff)
 	- [sd-webui-enable-checker](https://github.com/shirayu/sd-webui-enable-checker)
  	- [sd-webui-forge-spectrum](https://github.com/hirorohi03/sd-webui-forge-spectrum)
+	- [stable-diffusion-webui-wd14-tagger](https://github.com/hirorohi03/stable-diffusion-webui-wd14-tagger)
 - reForge本体のソースコードパッチによるControlNet Preprocessorの削除
     - inpaint_only_noobai_xl+lama
 	- inpaint_only_noobai_xl
 - ローカル LLM チャット (llama.cpp) の削除
 - A1111, Forge等の不要と思われる機能やファイルの削除
 
-## インストール方法
+## 🔍 インストールされる拡張機能
+
+reForge v1とv2でインストールされる拡張機能が異なります。v2は検証不足のため拡張機能が正常動作しない場合があります。
+
+<details>
+<summary><b>クリックすると開きます</b></summary>
+<div style="padding: 15px; border-radius: 8px; margin-top: 10px;">
+
+| 🧩 reForge v1 | 🧩 reForge v2| 📝 Note |
+| --- | --- | --- |
+| [Aspect Ratio and Resolution Buttons](https://github.com/altoiddealer/--sd-webui-ar-plusplus) | ← | 解像度とアスペクト比ボタンを追加 |
+| [Tag Autocomplete](https://github.com/DominikDoom/a1111-sd-webui-tagcomplete) | ← | Booruタグの補完入力 |
+| [Adetailer](https://github.com/Bing-su/adetailer) | [ADetailer reForge](https://github.com/Panchovix/ADetailer-reForge) | 自動マスキングとインペインティング |
+| [Model Keyword](https://github.com/mix1009/model-keyword) | ← | キーワード（トリガーワード）の自動入力 |
+| [reForge-Sigmas\_merge](https://github.com/Panchovix/reForge-Sigmas_merge) | ← | Sigmaのマージとカスタマイズ |
+| [Dynamic Prompts extension](https://github.com/adieyal/sd-dynamic-prompts) | [Dynamic Prompts extension<BR>(for Forge Neo)](https://github.com/abzaloff/sd-dynamic-prompts) | ワイルドカードを用いたランダムプロンプト生成|
+| [Forge Attention Couple](https://github.com/Haoming02/sd-forge-couple) | [Forge Attention Couple<br>(for reForge v2)](https://github.com/Panchovix/sd-forge-couple-reforge)  | 領域毎に異なるコンディショニングを生成 |
+| [Easy Generate Forever](https://github.com/blue-pen5805/sdweb-easy-generate-forever) | ←| 自動で繰り返し生成 |
+| [CD(Color/Detail) Tuner](https://github.com/hako-mikan/sd-webui-cd-tuner) | ← | カラー／ディティール調整 |
+| [Cutoff - Cutting Off Prompt Effect](https://github.com/hnmr293/sd-webui-cutoff) | N/A (Deleted) | トークンの影響範囲を制限 |
+| [Checker of "enable" statuses](https://github.com/shirayu/sd-webui-enable-checker) | N/A (Deleted) | Enableボタンに背景色を付与 |
+| [Calibrated Spectrum Adaptive Forecaster](https://github.com/hirorohi03/sd-webui-forge-spectrum) | ← | 生成時間を短縮 |
+| [LoRA Block Weight](https://github.com/hako-mikan/sd-webui-lora-block-weight) | ← | LoRA強度をブロック単位で調整 |
+| [NegPiP - Negative Prompt in Prompt](https://github.com/hako-mikan/sd-webui-negpip) | ← | ポジティブプロンプト内でのネガティブ効果 |
+| [PNG Info Beautify](https://github.com/bluelovers/sd-webui-pnginfo-beautify) | ← | 画像情報表示の美化 |
+| [Prompt All-in-One](https://github.com/Physton/sd-webui-prompt-all-in-one) | ← | プロンプト入力欄を改善 |
+| [Weight Helper Extension](https://github.com/nihedon/sd-webui-weight-helper) | ← | LoRAの重みを視覚的に調整 |
+| [Civitai Helper](https://github.com/zixaphir/Stable-Diffusion-Webui-Civitai-Helper) | [Civitai Helper<br>(for reForge v2)](https://github.com/Panchovix/Stable-Diffusion-Webui-Civitai-Helper) | CivitAIのモデルを閲覧、ダウンロード、管理 |
+| [Localization ja\_JP](https://github.com/L4Ph/stable-diffusion-webui-localization-ja_JP) | ← | UIを日本語化 |
+| [WD14 Tagger](https://github.com/hirorohi03/stable-diffusion-webui-wd14-tagger) | ← | 画像を読み込みタグ付け |
+| [TIPO-extension](https://github.com/KohakuBlueleaf/z-tipo-extension) | ← | キャラクターの詳細や要素のタグをプロンプトに追加 |
+
+</div>
+</details>
+
+## 🖥️ 動作要件
+
+<details>
+<summary><b>クリックすると開きます</b></summary>
+<div style="padding: 15px; border-radius: 8px; margin-top: 10px;">
+
+- NVIDIA GPU（GeForce RTX 20/GTX 16シリーズ以降）の Windows PCであること
+    - Forge Neo は上記以外の GPU もサポートしていますが本作は未サポートです。
+- 28GB 以上の空きストレージがあること
+    - あくまで最低要件です。モデルや拡張機能を追加したり多くの画像を生成したりするにはより多くの容量が必要です。
+- フォルダ名にスペースや特殊文字を含めないこと
+- NVIDIA ドライバーのバージョンが580以上であること
+- アバストなどの Windows Defender でないウィルスチェック無効化、VPN やプロキシの無効化が必要な可能性があります。
+- その他は [Stable Diffusion WebUI reForge](https://github.com/Panchovix/stable-diffusion-webui-reForge) の動作要件に準じます。
+
+</div>
+</details>
+
+## 🛠️ インストール方法
 
 1.  [EasyReforgeInstaller.bat](https://github.com/hirorohi03/EasyReforge/raw/main/EasyReforge/EasyReforgeInstaller.bat?ver=1) を右クリックから保存します。
-	- NVIDIA GPU の Windows PC、20GB 以上の空きストレージ、PC の管理者権限、アバストなどの Windows Diffender でないウィルスチェック無効化、VPN の無効化が必要です。
+	- NVIDIA GPU の Windows PC、28GB 以上の空きストレージ、PC の管理者権限、アバストなどの Windows Diffender でないウィルスチェック無効化、VPN の無効化が必要です。
 2. `C:/EasyReforge/` などの浅いパスのインストール先の **空フォルダ** で、`EasyReforgeInstaller.bat` をダブルクリックして実行します。
-	- **`WindowsによってPCが保護されました` と表示されたら、`詳細表示` から `実行` します。**
-3. `動作に必要なモデルなどをダウンロードします。よろしいですか？ [y/n]（空欄なら y）` で `Enter` します。
-4. インストール先の `EasyReforge/vc_redist.x64.exe` で、`Microsoft Visual C++ Redistributable` をインストールします。
+	- インストーラーを管理者として実行 **しないで** ください。
+	- **`WindowsによってPCが保護されました`** と表示されたら、**`詳細表示`** から **`実行`** してください。
+3. `reForge v2をインストールします。よろしいですか？ [y/n]（空欄なら y）` でv1かv2を選択します。
+	- `n` か `N` を入力するとv1を、それ以外ならv2をインストールします。
+4. `動作に必要なモデルなどをダウンロードします。よろしいですか？ [y/n]（空欄なら y）` で `Enter` します。
+	- `n` か `N` を入力するとダウンロードをスキップします。インストール後、`Download\NoobAiEpsilonPred_Minimum.bat` で同じものをダウンロード可能です。
+5. インストール先の `EasyReforge/vc_redist.x64.exe` で、`Microsoft Visual C++ Redistributable` をインストールします。
 
-## 起動方法
+## 🚀 起動方法
 
-EasyReforge-Next インストール先にある以下いずれかのバッチを実行することでreForgeが起動します。
-- `Reforge.bat`：起動オプションなしの標準設定で起動します。
-- `Reforge_Fast.bat`：sageattention等を有効にして起動します。画像生成時間が約10%削減します。ただし環境によっては黒画像しか生成されなくなる場合がありますので、その場合は `Reforge.bat` を使用してください。
-- 自作バッチ：自分で自由に起動オプションを指定したい場合は、`Reforge_Fast.bat` を任意のファイル名でコピーして、ファイルの内容を書き換えて利用してください。コピーせずに既存のファイルの内容を書き換えて利用すると、EasyReforge-Next の更新時に巻き戻ってしまいます。<br>
-	- 参考ですが、`--allow-fp16-accumulation` オプションで計算精度を低くして生成時間を約10%削減することも可能です（sageattentionとの合計て約20%削減）。
+インストール先にある以下いずれかのバッチを実行することでreForgeが起動します。
+- `Reforge.bat`：起動オプションなしの標準設定でreForgeが起動します。
+- `Reforge_Fast.bat`：sageattention等を有効にして起動します。画像生成時間が約10%削減します。
 
-## 更新方法
+自分で自由に起動オプションを指定したい場合は、`Reforge_Fast.bat` を任意のファイル名でコピーして、ファイルの内容を書き換えて利用してください。コピーせずに既存のファイルの内容を書き換えて利用すると、EasyReforge-Next の更新時に巻き戻ってしまいます。
 
-- `Update.bat` で EasyReforge-Next を更新します。
-	- 更新で問題が発生したら『[更新のトラブルシューティング](https://github.com/hirorohi03/EasyReforge/wiki/%E3%83%88%E3%83%A9%E3%83%96%E3%83%AB%E3%82%B7%E3%83%A5%E3%83%BC%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0#%E6%9B%B4%E6%96%B0%E3%81%AE%E3%83%88%E3%83%A9%E3%83%96%E3%83%AB%E3%82%B7%E3%83%A5%E3%83%BC%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0)』へ。
-- `Update.bat` 実行時、赤い文字で以下のエラーメッセージが出力された場合はとりあえず無視してください。途中で止まってしまった場合は `Update.bat` を再実行すると問題なく最後まで実行できると思います。<p>
-`ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.`<br>
-`tensorflow 2.21.0 requires protobuf<8.0.0,>=6.31.1, but you have protobuf 3.20.0 which is incompatible.`<p>
-	- この問題は[2026/4/6の更新](https://github.com/hirorohi03/EasyReforge?tab=readme-ov-file#202646)で修正されているはずですので、そちらを参照して対策してください。
+## 🔁 更新方法
 
-## reForge本体のバージョン指定方法
+`Update.bat` ですべてのコンポーネントを更新します。
+- [EasyTools](https://github.com/Zuntan03/EasyTools)、EasyReforge-Next を更新します。
+- reForge本体を更新します。
+    - v1を利用している場合：v1（main-pre-newbackendブランチ）のまま更新します。
+	- v2を利用している場合：v2（mainブランチ）のまま更新します。
+- 各拡張機能を更新します。
 
-2つのバッチでreForge本体のバージョンを指定／解除することができます。<BR>
+編集したスタイルが巻き戻った場合は、`stable-diffusion-webui-reForge\sytles.csv` の横にある日付付きバックアップファイルからコピペして復元してください。
+
+### v1とv2の切り替え
+
+`Update_switch.bat` でv1とv2を切り替えて更新します（v2からv1に戻すことも可能です）。
+- `変更する場合はすべて大文字で YES と入力してください。` で `YES` を入力してください。
+- [インストールされる拡張機能](#-インストールされる拡張機能)のとおりv1とv2の間で拡張機能が変更・削除されます。変更・削除された拡張機能は `stable-diffusion-webui-reForge\extensions-backup` に移動されます。
+
+### reForge本体のバージョン指定方法
+<details>
+<summary><b>クリックすると開きます</b></summary>
+<div style="padding: 15px; border-radius: 8px; margin-top: 10px;">
+
+2つのバッチでreForge本体のバージョンを指定／解除することができます。
+
 reForge本体はリリースやバージョンタグを付けていないため、Gitの**コミットハッシュ値**で指定します。
-- `EasyReforge\ReforgeVersionControl-Enable.bat`<BR>
+
+- `EasyReforge\ReforgeVersionControl-Enable.bat`
 reForge本体のコミットハッシュ値を入力して指定（入力内容の`EasyReforge\Reforge_Version.txt`が生成される）
-- `EasyReforge\ReforgeVersionControl-Disable.bat`<BR>
+
+- `EasyReforge\ReforgeVersionControl-Disable.bat`
 reForge本体のバージョン指定を解除（`EasyReforge\Reforge_Version.txt`が削除される）
 
 バージョンを変更する場合は `Update.bat` を実行してください。<BR>
-reForge本体の**コミットハッシュ値**は、下図を参考にして[reForge本体のコミットログ](https://github.com/Panchovix/stable-diffusion-webui-reForge/commits/main/)からコピー＆ペーストしてください。<P>
-![CommitHash](/Sample/Images_README/commit_hash.png) 
+reForge本体の**コミットハッシュ値**は、下図を参考にしてreForge本体の[mainブランチ](https://github.com/Panchovix/stable-diffusion-webui-reForge/commits/main/) (v2)、または[main-pre-newbackendブランチ](https://github.com/Panchovix/stable-diffusion-webui-reForge/commits/main-pre-newbackend/) (v1) のコミットログからコピー＆ペーストしてください。
 
-## オリジナルのEasyReforgeからのアップデートや移行について
+![CommitHash](https://github.com/hirorohi03/EasyReforge/blob/main/Sample/Images_README/commit_hash.png)
 
-オリジナルのEasyReforgeから移行する手順は以下のnote記事を参考にしてください。
-- [EasyReforgeからEasyReforge-Nextへの移行手順](https://note.com/hirorohi03/n/ndebb4e64a9e9)
+</div>
+</details>
 
-## 注意事項
+## 🖼️ 使用方法
 
-- テストが十分でないためオリジナルのEasyReforgeでは発生しない不具合が存在する可能性があります。
-- オリジナルのEasyReforgeと異なりreForge本体と拡張機能のバージョンを固定しませんので、それらのアップデートにより不具合が発生することがあります。
+様々な使用方法はZuntan氏の[EasyReforge](https://github.com/Zuntan03/EasyReforge)のドキュメントをご覧ください。
 
-## 連絡
+## 📖 更新履歴
 
-このforkについてわからないことや不具合や要望がありましたら、[@hirorohi003](https://x.com/hirorohi003) や [Issues](https://github.com/hirorohi03/EasyReforge/issues)  にお知らせください。<BR>
-オリジナルのEasyReforgeならびに開発者のZuntan03氏、またreForge本体ならびに開発者のPanchovix氏への問い合わせは絶対におやめください。
+### 2026/12/9
 
-## 最近の更新内容
-
-- **更新で編集したスタイルが巻き戻った場合は、`stable-diffusion-webui-reForge\sytles.csv` の横にある日付付きバックアップファイルからコピペして復元してください。**
+- reForge v2に対応しました。
 
 ### 2026/11/29
 
@@ -104,6 +221,10 @@ reForge本体の**コミットハッシュ値**は、下図を参考にして[re
 - ダークモード利用時に Enable Checker ([sd-webui-enable-checker](https://github.com/shirayu/sd-webui-enable-checker)) の背景色が明るく白文字が読みづらいという意見があったため、新規インストールまたは今回の更新以降に `Update.bat` した後の初回起動時にダークモードを利用している場合は、`Settings` > `Enable Checker` の `Use custom colors` を有効にして暗い色を変更するようにしました。
 > [!IMPORTANT]
 > Enable Checkerの色をダークモード用に変更すると、ライトモードでは逆に見えづらくなります。もしもダークモードからライトモードに変更した場合は `Use custom colors` のチェックを外してください
+
+<details>
+<summary><b>過去の更新履歴（クリックすると開きます）</b></summary>
+<div style="max-height: 250px; overflow-y: auto; padding: 15px; border-radius: 8px; margin-top: 10px;">
 
 ### 2026/4/20
 
@@ -139,6 +260,47 @@ pip uninstall opencv_python_headless
 ### 2026/3/26
 
 - 環境によってはsageattention有効時に黒画像しか生成されないという報告があったため、`Reforge.bat` の起動オプションを削除しました。sageattentionを有効にしたい場合は `Reforge_Fast.bat` を使用するか、 [起動方法](https://github.com/hirorohi03/EasyReforge/#起動方法)を参考に、ユーザー自身で起動バッチを作成して使用してください。
+
+### 2026/3/24
+
+- 初回リリース。
+
+</div>
+</details>
+
+## ⚠️ 既知の制限事項
+
+- 2026年12月7日～12月9日18時に新規インストールまたは `Update.bat` で更新された場合は、EasyReforgeがv2に未対応のままreForge本体がv2になっています。
+  - 既存の `Update.bat` で更新するとまずEasyReforgeがv2対応版に更新され、続けてreForge本体をv2として更新します。
+        - 不整合のため途中で終了する可能性があります。
+        - 途中で終了した場合は一度 `Reforge.bat` 等でreForgeを起動してから再度 `Update.bat` を実行すると整合状態になると思います。
+    - venvがPython 3.10の場合はv2では非推奨です。
+        - v2のまま使用する場合：エクスプローラー等で一旦 `stable-diffusion-webui-reForge\venv` を削除してください。
+        - v1に戻す場合：`Update_switch.bat` でv1に切り替えてください。
+- Civitai掲載モデル用ダウンロードバッチのエラー
+    - `[ERROR]` メッセージが出力されることがありますがCivitaiが不安定なためだと思われます。最終的に `(OK):download completed.` と出力されればダウンロードは成功しているはずです。
+    - 念のため同じダウンロードバッチを再実行してください。ダウンロードが失敗していた場合は途中から再開され、成功していた場合はダウンロードは実行されず完了します。
+
+## 📞 問い合わせ
+
+本作について分からないこと・不具合・要望がありましたら極力 [Issues](https://github.com/hirorohi03/EasyReforge/issues) にてお問い合わせください。軽い質問や要望であれば [X](https://x.com/hirorohi003) や [noteの質問箱](https://note.com/qa/hirorohi03) でも結構です。
+- reForge本体、拡張機能、その他の各ソフトウェア、モデルそのものに関するものはそれぞれの配布元にお問い合わせ願います。
+    - 分かるものはお答えするかもしれませんが、基本的には無視するかクローズします。
+    - 逆に本作について、他の開発者へのお問い合わせはおやめください。
+- 不具合連絡については以下を守るようお願いします。
+    - 本作固有のパッケージング由来の問題なのか、各ソフトウェア由来の問題なのか、可能な限り切り分けをお願いします。
+    - どのような環境で、どのような操作をして、どのような現象が発生したのかや、出力されているエラーメッセージ等をお知らせください。
+
+## 🤝 開発・クレジット
+
+- **WebUI**: [Stable Diffusion WebUI reForge](https://github.com/Panchovix/stable-diffusion-webui-reForge) および拡張機能プロジェクト
+- **謝辞・コード引用**: 本プロジェクトは、**Zuntan氏**（[@Zuntan03](https://github.com/Zuntan03)）の開発された [EasyReforge](https://github.com/Zuntan03/EasyReforge) および [EasyTools](https://github.com/Zuntan03/EasyTools) のコードを数多く利用・参考にさせていただいております。素晴らしい成果物を公開されている氏に深く感謝申し上げます。
+
+- **開発元**: [hirorohi03](https://github.com/hirorohi03)
+
+## ⚖️ 免責事項・ライセンス
+
+本ツールは各上流リポジトリおよびモデルのライセンス（CreativeML Open RAIL-M、MIT License等）に準拠します。ツール自体の利用に伴ういかなるトラブルについても、開発者は責任を負いかねますのであらかじめご了承ください。
 
 ---
 以降は基本的にオリジナルのEasyReforgeのドキュメントの内容です。<BR>

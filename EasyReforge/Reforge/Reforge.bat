@@ -81,18 +81,9 @@ rmdir /S /Q "%TORCH_INDUCTOR_TEMP%"
 @REM if %ERRORLEVEL% neq 0 ( pause & exit /b 1 )
 :EASY_TORCH_INDUCTOR_TEMP_NOT_FOUND
 
-@REM set LLAMA_CPP_WHL=llama_cpp_python-0.3.4-cp310-cp310-win_amd64.whl
-@REM if exist %LLAMA_CPP_WHL% ( goto :LLAMA_CPP_INSTALLED )
-
-@REM echo %CURL_CMD% -O https://github.com/abetlen/llama-cpp-python/releases/download/v0.3.4-cu124/%LLAMA_CPP_WHL%
-@REM %CURL_CMD% -O https://github.com/abetlen/llama-cpp-python/releases/download/v0.3.4-cu124/%LLAMA_CPP_WHL%
-@REM if %ERRORLEVEL% neq 0 ( pause & popd & exit /b 1 )
-
-@REM echo pip install -qq %LLAMA_CPP_WHL%
-@REM pip install -qq %LLAMA_CPP_WHL%
-@REM if %ERRORLEVEL% neq 0 ( pause & popd & exit /b 1 )
-
-@REM :LLAMA_CPP_INSTALLED
+echo uv pip install -qq https://github.com/abetlen/llama-cpp-python/releases/download/v0.3.37-cu132/llama_cpp_python-0.3.37-py3-none-win_amd64.whl
+uv pip install -qq https://github.com/abetlen/llama-cpp-python/releases/download/v0.3.37-cu132/llama_cpp_python-0.3.37-py3-none-win_amd64.whl
+if %ERRORLEVEL% neq 0 ( pause & popd & exit /b 1 )
 
 echo uv pip install -qq -r .\requirements_versions.txt
 uv pip install -qq -r .\requirements_versions.txt

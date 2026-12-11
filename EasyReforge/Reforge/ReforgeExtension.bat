@@ -38,6 +38,11 @@ if %REFORGE_BRANCH_NAME%==main-pre-newbackend (
     @REM https://github.com/shirayu/sd-webui-enable-checker
     call %GITHUB_CLONE_OR_PULL% shirayu sd-webui-enable-checker
     if %ERRORLEVEL% neq 0 ( popd & exit /b 1 )
+
+    @REM https://github.com/hako-mikan/sd-webui-lora-block-weight
+    call %GITHUB_CLONE_OR_PULL% hako-mikan sd-webui-lora-block-weight
+    if %ERRORLEVEL% neq 0 ( popd & exit /b 1 )
+    call :MOVE_TO_BACKUP sd-webui-lora-block-weight-reforge
 ) else (
     @REM https://github.com/abzaloff/sd-dynamic-prompts
     call %GITHUB_CLONE_OR_PULL% abzaloff sd-dynamic-prompts
@@ -66,6 +71,11 @@ if %REFORGE_BRANCH_NAME%==main-pre-newbackend (
 
     @REM https://github.com/shirayu/sd-webui-enable-checker
     call :MOVE_TO_BACKUP sd-webui-enable-checker
+
+    @REM https://github.com/Panchovix/sd-webui-lora-block-weight-reforge
+    call %GITHUB_CLONE_OR_PULL% Panchovix sd-webui-lora-block-weight-reforge
+    if %ERRORLEVEL% neq 0 ( popd & exit /b 1 )
+    call :MOVE_TO_BACKUP sd-webui-lora-block-weight
 )
 
 @REM https://github.com/DominikDoom/a1111-sd-webui-tagcomplete
@@ -96,10 +106,6 @@ if not exist --sd-webui-ar-plusplus\aspect_ratios.txt (
 
 @REM https://github.com/hako-mikan/sd-webui-cd-tuner
 call %GITHUB_CLONE_OR_PULL% hako-mikan sd-webui-cd-tuner
-if %ERRORLEVEL% neq 0 ( popd & exit /b 1 )
-
-@REM https://github.com/hako-mikan/sd-webui-lora-block-weight
-call %GITHUB_CLONE_OR_PULL% hako-mikan sd-webui-lora-block-weight
 if %ERRORLEVEL% neq 0 ( popd & exit /b 1 )
 
 @REM https://github.com/hako-mikan/sd-webui-negpip

@@ -102,7 +102,7 @@ reForge v1とv2でインストールされる拡張機能が異なります。v2
 | [Cutoff - Cutting Off Prompt Effect](https://github.com/hnmr293/sd-webui-cutoff) | N/A (Deleted) | トークンの影響範囲を制限 |
 | [Checker of "enable" statuses](https://github.com/shirayu/sd-webui-enable-checker) | N/A (Deleted) | Enableボタンに背景色を付与 |
 | [Calibrated Spectrum Adaptive Forecaster](https://github.com/hirorohi03/sd-webui-forge-spectrum) | ← | 生成時間を短縮 |
-| [LoRA Block Weight](https://github.com/hako-mikan/sd-webui-lora-block-weight) | ← | LoRA強度をブロック単位で調整 |
+| [LoRA Block Weight](https://github.com/hako-mikan/sd-webui-lora-block-weight) | [LoRA Block Weight<br>(for reForge v2)](https://github.com/Panchovix/sd-webui-lora-block-weight-reforge) | LoRA強度をブロック単位で調整 |
 | [NegPiP - Negative Prompt in Prompt](https://github.com/hako-mikan/sd-webui-negpip) | ← | ポジティブプロンプト内でのネガティブ効果 |
 | [PNG Info Beautify](https://github.com/bluelovers/sd-webui-pnginfo-beautify) | ← | 画像情報表示の美化 |
 | [Prompt All-in-One](https://github.com/Physton/sd-webui-prompt-all-in-one) | ← | プロンプト入力欄を改善 |

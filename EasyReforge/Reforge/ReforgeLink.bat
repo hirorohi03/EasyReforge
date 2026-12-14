@@ -22,7 +22,7 @@ if %ERRORLEVEL% neq 0 ( popd & exit /b 1 )
 call %JUNCTION% models\Stable-diffusion ..\Model\Stable-diffusion
 if %ERRORLEVEL% neq 0 ( popd & exit /b 1 )
 
-if %REFORGE_BRANCH_NAME%==main (
+if not %REFORGE_BRANCH_NAME%==main-pre-newbackend (
     call %JUNCTION% models\text_encoders ..\Model\text_encoders
     if %ERRORLEVEL% neq 0 ( popd & exit /b 1 )
 )
@@ -30,8 +30,14 @@ if %REFORGE_BRANCH_NAME%==main (
 call %JUNCTION% models\VAE ..\Model\VAE
 if %ERRORLEVEL% neq 0 ( popd & exit /b 1 )
 
-call %JUNCTION% extensions\sd-dynamic-prompts\wildcards ..\Model\wildcards 
-if %ERRORLEVEL% neq 0 ( popd & exit /b 1 )
+
+if %REFORGE_BRANCH_NAME%==main-pre-newbackend (
+    call %JUNCTION% extensions\sd-dynamic-prompts\wildcards ..\Model\wildcards 
+    if %ERRORLEVEL% neq 0 ( popd & exit /b 1 )
+) else (
+    call %JUNCTION% extensions\sd-dynamic-prompts-reforge\wildcards ..\Model\wildcards 
+    if %ERRORLEVEL% neq 0 ( popd & exit /b 1 )
+)
 
 if not exist ..\Model\wildcards\1girl.txt ( copy /Y %~dp0src\1girl.txt ..\Model\wildcards\ )
 if %ERRORLEVEL% neq 0 ( pause & popd & exit /b 1 )

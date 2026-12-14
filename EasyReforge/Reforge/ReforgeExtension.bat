@@ -16,6 +16,7 @@ if %REFORGE_BRANCH_NAME%==main-pre-newbackend (
     @REM https://github.com/adieyal/sd-dynamic-prompts
     call %GITHUB_CLONE_OR_PULL% adieyal sd-dynamic-prompts
     if %ERRORLEVEL% neq 0 ( popd & exit /b 1 )
+    call :MOVE_TO_BACKUP sd-dynamic-prompts-reforge
 
     @REM https://github.com/Bing-su/adetailer
     call %GITHUB_CLONE_OR_PULL% Bing-su adetailer
@@ -43,14 +44,26 @@ if %REFORGE_BRANCH_NAME%==main-pre-newbackend (
     call %GITHUB_CLONE_OR_PULL% hako-mikan sd-webui-lora-block-weight
     if %ERRORLEVEL% neq 0 ( popd & exit /b 1 )
     call :MOVE_TO_BACKUP sd-webui-lora-block-weight-reforge
+
+    @REM https://github.com/DominikDoom/a1111-sd-webui-tagcomplete
+    call %GITHUB_CLONE_OR_PULL% DominikDoom a1111-sd-webui-tagcomplete
+    if %ERRORLEVEL% neq 0 ( popd & exit /b 1 )
+    call :MOVE_TO_BACKUP sd-webui-tagcomplete-neo
+    
+    @REM https://github.com/Physton/sd-webui-prompt-all-in-one
+    call %GITHUB_CLONE_OR_PULL% Physton sd-webui-prompt-all-in-one
+    if %ERRORLEVEL% neq 0 ( popd & exit /b 1 )
+    call :MOVE_TO_BACKUP sd-webui-prompt-all-in-one-neo
+
+    @REM https://github.com/hirorohi03/stable-diffusion-webui-wd14-tagger
+    call %GITHUB_CLONE_OR_PULL% hirorohi03 stable-diffusion-webui-wd14-tagger
+    if %ERRORLEVEL% neq 0 ( popd & exit /b 1 )
+    call :MOVE_TO_BACKUP sd-webui-reforge-tagger
 ) else (
-    @REM https://github.com/abzaloff/sd-dynamic-prompts
-    call %GITHUB_CLONE_OR_PULL% abzaloff sd-dynamic-prompts
+    @REM https://github.com/Panchovix/sd-dynamic-prompts-reforge
+    call %GITHUB_CLONE_OR_PULL% Panchovix sd-dynamic-prompts-reforge
     if %ERRORLEVEL% neq 0 ( popd & exit /b 1 )
-    uv pip install send2trash==2.1.0
-    if %ERRORLEVEL% neq 0 ( popd & exit /b 1 )
-    uv pip install dynamicprompts~=0.31.0
-    if %ERRORLEVEL% neq 0 ( popd & exit /b 1 )
+    call :MOVE_TO_BACKUP sd-dynamic-prompts
 
     @REM https://github.com/Panchovix/ADetailer-reForge
     call %GITHUB_CLONE_OR_PULL% Panchovix ADetailer-reForge
@@ -76,11 +89,26 @@ if %REFORGE_BRANCH_NAME%==main-pre-newbackend (
     call %GITHUB_CLONE_OR_PULL% Panchovix sd-webui-lora-block-weight-reforge
     if %ERRORLEVEL% neq 0 ( popd & exit /b 1 )
     call :MOVE_TO_BACKUP sd-webui-lora-block-weight
-)
 
-@REM https://github.com/DominikDoom/a1111-sd-webui-tagcomplete
-call %GITHUB_CLONE_OR_PULL% DominikDoom a1111-sd-webui-tagcomplete
-if %ERRORLEVEL% neq 0 ( popd & exit /b 1 )
+    @REM https://github.com/eduardoabreu81/sd-webui-tagcomplete-neo
+    call %GITHUB_CLONE_OR_PULL% eduardoabreu81 sd-webui-tagcomplete-neo
+    if %ERRORLEVEL% neq 0 ( popd & exit /b 1 )
+    call :MOVE_TO_BACKUP a1111-sd-webui-tagcomplete
+    
+    @REM https://github.com/eduardoabreu81/sd-webui-prompt-all-in-one-neo
+    call %GITHUB_CLONE_OR_PULL% eduardoabreu81 sd-webui-prompt-all-in-one-neo
+    if %ERRORLEVEL% neq 0 ( popd & exit /b 1 )
+    call :MOVE_TO_BACKUP sd-webui-prompt-all-in-one
+
+    echo xcopy /SQY %~dp0src\sd-webui-prompt-all-in-one-neo\*.* sd-webui-prompt-all-in-one-neo\storage\
+    xcopy /SQY %~dp0src\sd-webui-prompt-all-in-one-neo\*.* sd-webui-prompt-all-in-one-neo\storage\
+    if %ERRORLEVEL% neq 0 ( popd & exit /b 1 )
+
+    https://github.com/Panchovix/sd-webui-reforge-tagger
+    call %GITHUB_CLONE_OR_PULL% Panchovix sd-webui-reforge-tagger
+    if %ERRORLEVEL% neq 0 ( popd & exit /b 1 )
+    call :MOVE_TO_BACKUP stable-diffusion-webui-wd14-tagger
+)
 
 @REM https://github.com/Panchovix/reForge-Sigmas_merge
 call %GITHUB_CLONE_OR_PULL% Panchovix reForge-Sigmas_merge
@@ -95,13 +123,13 @@ call %GITHUB_CLONE_OR_PULL% altoiddealer --sd-webui-ar-plusplus
 if %ERRORLEVEL% neq 0 ( popd & exit /b 1 )
 
 if not exist --sd-webui-ar-plusplus\resolutions.txt (
-	echo copy %~dp0src\resolutions.txt --sd-webui-ar-plusplus\
-	copy %~dp0src\resolutions.txt --sd-webui-ar-plusplus\
+	echo copy %~dp0src\--sd-webui-ar-plusplus\resolutions.txt --sd-webui-ar-plusplus\
+	copy %~dp0src\--sd-webui-ar-plusplus\resolutions.txt --sd-webui-ar-plusplus\
 )
 
 if not exist --sd-webui-ar-plusplus\aspect_ratios.txt (
-	echo copy %~dp0src\aspect_ratios.txt --sd-webui-ar-plusplus\
-	copy %~dp0src\aspect_ratios.txt --sd-webui-ar-plusplus\
+	echo copy %~dp0src\--sd-webui-ar-plusplus\aspect_ratios.txt --sd-webui-ar-plusplus\
+	copy %~dp0src\--sd-webui-ar-plusplus\aspect_ratios.txt --sd-webui-ar-plusplus\
 )
 
 @REM https://github.com/hako-mikan/sd-webui-cd-tuner
@@ -120,20 +148,12 @@ if %ERRORLEVEL% neq 0 ( popd & exit /b 1 )
 call %GITHUB_CLONE_OR_PULL% nihedon sd-webui-weight-helper
 if %ERRORLEVEL% neq 0 ( popd & exit /b 1 )
 
-@REM https://github.com/hirorohi03/stable-diffusion-webui-wd14-tagger
-call %GITHUB_CLONE_OR_PULL% hirorohi03 stable-diffusion-webui-wd14-tagger
-if %ERRORLEVEL% neq 0 ( popd & exit /b 1 )
-
 @REM https://github.com/KohakuBlueleaf/z-tipo-extension
 call %GITHUB_CLONE_OR_PULL% KohakuBlueleaf z-tipo-extension
 if %ERRORLEVEL% neq 0 ( popd & exit /b 1 )
 
 @REM https://github.com/L4Ph/stable-diffusion-webui-localization-ja_JP
 call %GITHUB_CLONE_OR_PULL% L4Ph stable-diffusion-webui-localization-ja_JP
-if %ERRORLEVEL% neq 0 ( popd & exit /b 1 )
-
-@REM https://github.com/Physton/sd-webui-prompt-all-in-one
-call %GITHUB_CLONE_OR_PULL% Physton sd-webui-prompt-all-in-one
 if %ERRORLEVEL% neq 0 ( popd & exit /b 1 )
 
 @REM https://github.com/mix1009/model-keyword

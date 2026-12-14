@@ -25,8 +25,10 @@ if %ERRORLEVEL% neq 0 ( pause & popd & exit /b 1 )
 popd
 
 if exist %~dp0stable-diffusion-webui-reForge\comfy\ (
+    echo reForge v2
     set REFORGE_BRANCH_NAME=main
 ) else (
+    echo reForge v1
     set REFORGE_BRANCH_NAME=main-pre-newbackend
 )
 call %~dp0EasyReforge\Setup.bat %REFORGE_BRANCH_NAME%

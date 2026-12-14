@@ -26,7 +26,7 @@ This project is a fork of [EasyReforge](https://github.com/Zuntan03/EasyReforge)
 >     - 2026年12月7日のmainブランチの状態を維持
 >     - 拡張機能は従来のまま
 > - v2: [mainブランチ](https://github.com/Panchovix/stable-diffusion-webui-reForge/tree/main)
->     - 最新のComfyUIから取り込んだバックエンド + Gradio 4.40.0
+>     - 最新のComfyUIから取り込んだバックエンド + Gradio 6.33.0
 >     - SD1/SD2/SDXLはv1の処理を維持
 >     - Anima, Krea2, MOSS-Image, MiniMax-H3等の新しいモデルをサポート
 >     - 拡張機能の互換性は低下、v2用に変更・削除（詳細は[インストールされる拡張機能](#-インストールされる拡張機能)）
@@ -40,7 +40,7 @@ This project is a fork of [EasyReforge](https://github.com/Zuntan03/EasyReforge)
 > - 2026年12月7日～12月9日18時に新規インストールまたは `Update.bat` で更新された場合
 >     - [既知の制限事項](#%EF%B8%8F-既知の制限事項)をお読みください。
 > - 2026年11月29日以前に新規インストールされた場合
->     - 既存venvはPython 3.10のためv2では非推奨です。v2を使用する場合はエクスプローラー等で一旦 `stable-diffusion-webui-reForge\venv` を削除してください。
+>     - 既存venvはPython 3.10のためv2では非推奨です。v2を使用する場合はエクスプローラー等で一旦 `stable-diffusion-webui-reForge\venv` を削除してください。次にreForgeを起動する際にPython 3.12でvenvが再構築されます。
 
 ## 📋 目次
 
@@ -91,11 +91,11 @@ reForge v1とv2でインストールされる拡張機能が異なります。v2
 | 🧩 reForge v1 | 🧩 reForge v2| 📝 Note |
 | --- | --- | --- |
 | [Aspect Ratio and Resolution Buttons](https://github.com/altoiddealer/--sd-webui-ar-plusplus) | ← | 解像度とアスペクト比ボタンを追加 |
-| [Tag Autocomplete](https://github.com/DominikDoom/a1111-sd-webui-tagcomplete) | ← | Booruタグの補完入力 |
+| [Tag Autocomplete](https://github.com/DominikDoom/a1111-sd-webui-tagcomplete) | [TagComplete Neo](https://github.com/eduardoabreu81/sd-webui-tagcomplete-neo) | Booruタグの補完入力 |
 | [Adetailer](https://github.com/Bing-su/adetailer) | [ADetailer reForge](https://github.com/Panchovix/ADetailer-reForge) | 自動マスキングとインペインティング |
 | [Model Keyword](https://github.com/mix1009/model-keyword) | ← | キーワード（トリガーワード）の自動入力 |
 | [reForge-Sigmas\_merge](https://github.com/Panchovix/reForge-Sigmas_merge) | ← | Sigmaのマージとカスタマイズ |
-| [Dynamic Prompts extension](https://github.com/adieyal/sd-dynamic-prompts) | [Dynamic Prompts extension<BR>(for Forge Neo)](https://github.com/abzaloff/sd-dynamic-prompts) | ワイルドカードを用いたランダムプロンプト生成|
+| [Dynamic Prompts extension](https://github.com/adieyal/sd-dynamic-prompts) | [Dynamic Prompts extension<BR>(for reForge v2)](https://github.com/Panchovix/sd-dynamic-prompts-reforge) | ワイルドカードを用いたランダムプロンプト生成|
 | [Forge Attention Couple](https://github.com/Haoming02/sd-forge-couple) | [Forge Attention Couple<br>(for reForge v2)](https://github.com/Panchovix/sd-forge-couple-reforge)  | 領域毎に異なるコンディショニングを生成 |
 | [Easy Generate Forever](https://github.com/blue-pen5805/sdweb-easy-generate-forever) | ←| 自動で繰り返し生成 |
 | [CD(Color/Detail) Tuner](https://github.com/hako-mikan/sd-webui-cd-tuner) | ← | カラー／ディティール調整 |
@@ -105,11 +105,11 @@ reForge v1とv2でインストールされる拡張機能が異なります。v2
 | [LoRA Block Weight](https://github.com/hako-mikan/sd-webui-lora-block-weight) | [LoRA Block Weight<br>(for reForge v2)](https://github.com/Panchovix/sd-webui-lora-block-weight-reforge) | LoRA強度をブロック単位で調整 |
 | [NegPiP - Negative Prompt in Prompt](https://github.com/hako-mikan/sd-webui-negpip) | ← | ポジティブプロンプト内でのネガティブ効果 |
 | [PNG Info Beautify](https://github.com/bluelovers/sd-webui-pnginfo-beautify) | ← | 画像情報表示の美化 |
-| [Prompt All-in-One](https://github.com/Physton/sd-webui-prompt-all-in-one) | ← | プロンプト入力欄を改善 |
+| [Prompt All-in-One](https://github.com/Physton/sd-webui-prompt-all-in-one) | [Prompt All-in-One Neo](https://github.com/eduardoabreu81/sd-webui-prompt-all-in-one-neo) | プロンプト入力欄を改善 |
 | [Weight Helper Extension](https://github.com/nihedon/sd-webui-weight-helper) | ← | LoRAの重みを視覚的に調整 |
 | [Civitai Helper](https://github.com/zixaphir/Stable-Diffusion-Webui-Civitai-Helper) | [Civitai Helper<br>(for reForge v2)](https://github.com/Panchovix/Stable-Diffusion-Webui-Civitai-Helper) | CivitAIのモデルを閲覧、ダウンロード、管理 |
 | [Localization ja\_JP](https://github.com/L4Ph/stable-diffusion-webui-localization-ja_JP) | ← | UIを日本語化 |
-| [WD14 Tagger](https://github.com/hirorohi03/stable-diffusion-webui-wd14-tagger) | ← | 画像を読み込みタグ付け |
+| [WD14 Tagger](https://github.com/hirorohi03/stable-diffusion-webui-wd14-tagger) | [reForge Tagger](https://github.com/Panchovix/sd-webui-reforge-tagger) | 画像を読み込みタグ付け |
 | [TIPO-extension](https://github.com/KohakuBlueleaf/z-tipo-extension) | ← | キャラクターの詳細や要素のタグをプロンプトに追加 |
 
 </div>
@@ -199,6 +199,15 @@ reForge本体の**コミットハッシュ値**は、下図を参考にしてreF
 様々な使用方法はZuntan氏の[EasyReforge](https://github.com/Zuntan03/EasyReforge)のドキュメントをご覧ください。
 
 ## 📖 更新履歴
+
+### 2026/12/14
+
+- reForge v2用の拡張機能を変更しました。
+    - [Dynamic Prompts extension (for reForge v2)](https://github.com/Panchovix/sd-dynamic-prompts-reforge)
+    - [reForge Tagger](https://github.com/Panchovix/sd-webui-reforge-tagger)
+    - [TagComplete Neo](https://github.com/eduardoabreu81/sd-webui-tagcomplete-neo)
+    - [Prompt All-in-One Neo](https://github.com/eduardoabreu81/sd-webui-prompt-all-in-one-neo)
+        - Prompt All-in-Oneのお気に入りは`stable-diffusion-webui-reForge`の`extensions-backup\sd-webui-prompt-all-in-one\storage`に退避されています。必要に応じて`extensions\sd-webui-prompt-all-in-one-neo\storage`へコピーしてください。
 
 ### 2026/12/9
 

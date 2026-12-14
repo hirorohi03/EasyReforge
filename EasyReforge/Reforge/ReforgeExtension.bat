@@ -79,6 +79,10 @@ if %REFORGE_BRANCH_NAME%==main-pre-newbackend (
     call %GITHUB_CLONE_OR_PULL% Panchovix Stable-Diffusion-Webui-Civitai-Helper
     if %ERRORLEVEL% neq 0 ( popd & exit /b 1 )
 
+    echo xcopy /SQY %~dp0src\Stable-Diffusion-Webui-Civitai-Helper\supported_models.py Stable-Diffusion-Webui-Civitai-Helper\browser\
+    xcopy /SQY %~dp0src\Stable-Diffusion-Webui-Civitai-Helper\supported_models.py Stable-Diffusion-Webui-Civitai-Helper\browser\
+    if %ERRORLEVEL% neq 0 ( popd & exit /b 1 )
+
     @REM https://github.com/hnmr293/sd-webui-cutoff
     call :MOVE_TO_BACKUP sd-webui-cutoff
 

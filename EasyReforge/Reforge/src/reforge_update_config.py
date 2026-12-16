@@ -17,6 +17,7 @@ class ReforgeConfig:
             "0.1.5": self.update_0_1_5,
             "0.2.6": self.update_0_2_6,
             "0.3.0": self.update_0_3_0,
+            "0.3.1": self.update_0_3_1,
         }
         self.styles_csv_path = os.path.join(os.path.dirname(cfg_path), "styles.csv")
 
@@ -140,11 +141,18 @@ class ReforgeConfig:
     def update_0_3_0(self, cfg):
         cfg["easy_reforge_config_version"] = "0.3.1"
 
-        cfg["tac_maxResults"] = "10" # Tag Autocomplete Maximum results
+#        cfg["tac_maxResults"] = "10" # Tag Autocomplete Maximum results
 
         cfg["disabled_extensions"] = [
             "model-keyword",
         ]
+
+        self.backup_styles_csv()
+
+    def update_0_3_1(self, cfg):
+        cfg["easy_reforge_config_version"] = "0.3.2"
+
+        cfg["tac_maxResults"] = 10 # Tag Autocomplete Maximum results
 
         self.backup_styles_csv()
 

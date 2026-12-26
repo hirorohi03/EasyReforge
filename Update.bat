@@ -19,8 +19,8 @@ echo.
 echo https://github.com/hirorohi03/EasyReforge
 echo git -C EasyReforge fetch origin
 git fetch origin
-echo git -C EasyReforge reset --hard origin/main
-git reset --hard origin/main
+echo git -C EasyReforge reset --hard origin/dev
+git reset --hard origin/dev
 if %ERRORLEVEL% neq 0 ( pause & popd & exit /b 1 )
 popd
 

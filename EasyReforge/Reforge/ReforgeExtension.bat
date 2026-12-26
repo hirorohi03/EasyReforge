@@ -45,6 +45,11 @@ if %REFORGE_BRANCH_NAME%==main-pre-newbackend (
     if %ERRORLEVEL% neq 0 ( popd & exit /b 1 )
     call :MOVE_TO_BACKUP sd-webui-lora-block-weight-reforge
 
+    @REM https://github.com/hako-mikan/sd-webui-negpip
+    call %GITHUB_CLONE_OR_PULL% hako-mikan sd-webui-negpip
+    if %ERRORLEVEL% neq 0 ( popd & exit /b 1 )
+    call :MOVE_TO_BACKUP sd-forge-negpip-reforge
+
     @REM https://github.com/DominikDoom/a1111-sd-webui-tagcomplete
     call %GITHUB_CLONE_OR_PULL% DominikDoom a1111-sd-webui-tagcomplete
     if %ERRORLEVEL% neq 0 ( popd & exit /b 1 )
@@ -94,6 +99,11 @@ if %REFORGE_BRANCH_NAME%==main-pre-newbackend (
     if %ERRORLEVEL% neq 0 ( popd & exit /b 1 )
     call :MOVE_TO_BACKUP sd-webui-lora-block-weight
 
+    @REM https://github.com/Panchovix/sd-forge-negpip-reforge
+    call %GITHUB_CLONE_OR_PULL% Panchovix sd-forge-negpip-reforge
+    if %ERRORLEVEL% neq 0 ( popd & exit /b 1 )
+    call :MOVE_TO_BACKUP sd-webui-negpip
+
     @REM https://github.com/eduardoabreu81/sd-webui-tagcomplete-neo
     call %GITHUB_CLONE_OR_PULL% eduardoabreu81 sd-webui-tagcomplete-neo
     if %ERRORLEVEL% neq 0 ( popd & exit /b 1 )
@@ -138,10 +148,6 @@ if not exist --sd-webui-ar-plusplus\aspect_ratios.txt (
 
 @REM https://github.com/hako-mikan/sd-webui-cd-tuner
 call %GITHUB_CLONE_OR_PULL% hako-mikan sd-webui-cd-tuner
-if %ERRORLEVEL% neq 0 ( popd & exit /b 1 )
-
-@REM https://github.com/hako-mikan/sd-webui-negpip
-call %GITHUB_CLONE_OR_PULL% hako-mikan sd-webui-negpip
 if %ERRORLEVEL% neq 0 ( popd & exit /b 1 )
 
 @REM https://github.com/bluelovers/sd-webui-pnginfo-beautify

@@ -103,7 +103,7 @@ reForge v1とv2でインストールされる拡張機能が異なります。v2
 | [Checker of "enable" statuses](https://github.com/shirayu/sd-webui-enable-checker) | N/A (Deleted) | Enableボタンに背景色を付与 |
 | [Calibrated Spectrum Adaptive Forecaster](https://github.com/hirorohi03/sd-webui-forge-spectrum) | ← | 生成時間を短縮 |
 | [LoRA Block Weight](https://github.com/hako-mikan/sd-webui-lora-block-weight) | [LoRA Block Weight<br>(for reForge v2)](https://github.com/Panchovix/sd-webui-lora-block-weight-reforge) | LoRA強度をブロック単位で調整 |
-| [NegPiP - Negative Prompt in Prompt](https://github.com/hako-mikan/sd-webui-negpip) | ← | ポジティブプロンプト内でのネガティブ効果 |
+| [NegPiP - Negative Prompt in Prompt](https://github.com/hako-mikan/sd-webui-negpip) | [SD Forge Negative Prompt in Prompt<br>(reForge)](https://github.com/Panchovix/sd-forge-negpip-reforge)  | ポジティブプロンプト内でのネガティブ効果 |
 | [PNG Info Beautify](https://github.com/bluelovers/sd-webui-pnginfo-beautify) | ← | 画像情報表示の美化 |
 | [Prompt All-in-One](https://github.com/Physton/sd-webui-prompt-all-in-one) | [Prompt All-in-One Neo](https://github.com/eduardoabreu81/sd-webui-prompt-all-in-one-neo) | プロンプト入力欄を改善 |
 | [Weight Helper Extension](https://github.com/nihedon/sd-webui-weight-helper) | ← | LoRAの重みを視覚的に調整 |
@@ -200,6 +200,11 @@ reForge本体の**コミットハッシュ値**は、下図を参考にしてreF
 
 ## 📖 更新履歴
 
+### 2026/12/26
+
+- reForge v2用の拡張機能を変更しました。
+    - [SD Forge Negative Prompt in Prompt (reForge)](https://github.com/Panchovix/sd-forge-negpip-reforge)
+
 ### 2026/12/14
 
 - reForge v2用の拡張機能を変更しました。
@@ -208,6 +213,16 @@ reForge本体の**コミットハッシュ値**は、下図を参考にしてreF
     - [TagComplete Neo](https://github.com/eduardoabreu81/sd-webui-tagcomplete-neo)
     - [Prompt All-in-One Neo](https://github.com/eduardoabreu81/sd-webui-prompt-all-in-one-neo)
         - Prompt All-in-Oneのお気に入りは`stable-diffusion-webui-reForge`の`extensions-backup\sd-webui-prompt-all-in-one\storage`に退避されています。必要に応じて`extensions\sd-webui-prompt-all-in-one-neo\storage`へコピーしてください。
+
+### 2026/12/11
+
+- reForge v2用の拡張機能を変更しました。
+    - [LoRA Block Weight (for reForge v2)](https://github.com/Panchovix/sd-webui-lora-block-weight-reforge)
+
+### 2026/12/10
+
+- 更新
+    - venv構築時に[TIPO-extension](https://github.com/KohakuBlueleaf/z-tipo-extension)用のllama-cpp-pythonをインストールするようにしました。
 
 ### 2026/12/9
 

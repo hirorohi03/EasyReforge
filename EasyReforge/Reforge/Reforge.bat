@@ -5,6 +5,8 @@ set REFORGE_BRANCH_NAME=%~1
 set CURL_CMD=C:\Windows\System32\curl.exe -kL
 set EASY_TOOLS=%~dp0..\..\EasyTools
 set GITHUB_CLONE_OR_PULL=%EASY_TOOLS%\Git\GitHub_CloneOrPull.bat
+set IS_AMPERE=%EASY_TOOLS%\Nvidia\IsAmpereOrNewer.bat
+set LAUNCH_PY=%~dp0..\..\stable-diffusion-webui-reForge\launch.py
 
 set REFORGE_VERSION=
 if not exist "%~dp0..\Reforge_Version.txt" ( goto :SKIP_REFORGE_VERSION_CONTROL )
@@ -47,47 +49,33 @@ if %REFORGE_BRANCH_NAME%==main-pre-newbackend (
     echo uv pip install -qq https://github.com/woct0rdho/SageAttention/releases/download/v2.2.0-windows.post4/sageattention-2.2.0+cu128torch2.9.0andhigher.post4-cp39-abi3-win_amd64.whl
     uv pip install -qq https://github.com/woct0rdho/SageAttention/releases/download/v2.2.0-windows.post4/sageattention-2.2.0+cu128torch2.9.0andhigher.post4-cp39-abi3-win_amd64.whl
     if %ERRORLEVEL% neq 0 ( pause & popd & exit /b 1 )
-
 ) else (
-    echo uv pip install -qq torch==2.15.0 torchvision --index-url https://download.pytorch.org/whl/cu134
-    uv pip install -qq torch==2.15.0 torchvision --index-url https://download.pytorch.org/whl/cu134
-    if %ERRORLEVEL% neq 0 ( pause & popd & exit /b 1 )
-
-    echo uv pip install -qq triton-windows==3.9.0.post30
-    uv pip install -qq triton-windows==3.9.0.post30
-    if %ERRORLEVEL% neq 0 ( pause & popd & exit /b 1 )
-
-    echo uv pip install -qq https://github.com/woct0rdho/SageAttention/releases/download/v2.2.0-windows.post6/sageattention-2.2.0+cu130torch2.10.0andhigher.post6-cp310-abi3-win_amd64.whl
-    uv pip install -qq https://github.com/woct0rdho/SageAttention/releases/download/v2.2.0-windows.post6/sageattention-2.2.0+cu130torch2.10.0andhigher.post6-cp310-abi3-win_amd64.whl
-    if %ERRORLEVEL% neq 0 ( pause & popd & exit /b 1 )
-
     echo uv pip install -qq nvidia-vfx
     uv pip install -qq nvidia-vfx
     if %ERRORLEVEL% neq 0 ( pause & popd & exit /b 1 )
 )
 
-set "TRITON_CACHE=C:\Users\%USERNAME%\.triton\cache"
-set "TORCH_INDUCTOR_TEMP=C:\Users\%USERNAME%\AppData\Local\Temp\torchinductor_%USERNAME%"
-
-if not exist "%TRITON_CACHE%" ( goto :EASY_TRITON_CACHE_NOT_FOUND )
-echo rmdir /S /Q "%TRITON_CACHE%"
-rmdir /S /Q "%TRITON_CACHE%"
-@REM if %ERRORLEVEL% neq 0 ( pause & exit /b 1 )
-:EASY_TRITON_CACHE_NOT_FOUND
-
-if not exist "%TORCH_INDUCTOR_TEMP%" ( goto :EASY_TORCH_INDUCTOR_TEMP_NOT_FOUND )
-echo rmdir /S /Q "%TORCH_INDUCTOR_TEMP%"
-rmdir /S /Q "%TORCH_INDUCTOR_TEMP%"
-@REM if %ERRORLEVEL% neq 0 ( pause & exit /b 1 )
-:EASY_TORCH_INDUCTOR_TEMP_NOT_FOUND
-
 echo uv pip install -qq https://github.com/abetlen/llama-cpp-python/releases/download/v0.3.37-cu132/llama_cpp_python-0.3.37-py3-none-win_amd64.whl
 uv pip install -qq https://github.com/abetlen/llama-cpp-python/releases/download/v0.3.37-cu132/llama_cpp_python-0.3.37-py3-none-win_amd64.whl
 if %ERRORLEVEL% neq 0 ( pause & popd & exit /b 1 )
 
-echo uv pip install -qq -r .\requirements_versions.txt
-uv pip install -qq -r .\requirements_versions.txt
-if %ERRORLEVEL% neq 0 ( pause & popd & exit /b 1 )
+call %IS_AMPERE%
+if %ERRORLEVEL% equ 0 (
+    @rem --use-flash-attention: not allowed with argument --use-sage-attention
+    set "LAUNCH_ARGS=--use-uv --exit --use-sage-attention"
+) else (
+    set "LAUNCH_ARGS=--use-uv --exit"
+)
+
+if %REFORGE_BRANCH_NAME%==main-pre-newbackend (
+    echo uv pip install -qq -r .\requirements_versions.txt
+    uv pip install -qq -r .\requirements_versions.txt
+    if %ERRORLEVEL% neq 0 ( pause & popd & exit /b 1 )
+) else (
+    echo python %LAUNCH_PY% %LAUNCH_ARGS%
+    python %LAUNCH_PY% %LAUNCH_ARGS%
+    if %ERRORLEVEL% neq 0 ( pause & popd & exit /b 1 )
+)
 
 echo xcopy /SQY %~dp0src\stable-diffusion-webui-reForge\*.* .\
 xcopy /SQY %~dp0src\stable-diffusion-webui-reForge\*.* .\

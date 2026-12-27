@@ -122,7 +122,7 @@ reForge v1とv2でインストールされる拡張機能が異なります。v2
 <div style="padding: 15px; border-radius: 8px; margin-top: 10px;">
 
 - NVIDIA GPU（GeForce RTX 20/GTX 16シリーズ以降）の Windows PCであること
-    - Forge Neo は上記以外の GPU もサポートしていますが本作は未サポートです。
+    - reForge は上記以外の GPU もサポートしていますが本作は未サポートです。
 - 28GB 以上の空きストレージがあること
     - あくまで最低要件です。モデルや拡張機能を追加したり多くの画像を生成したりするにはより多くの容量が必要です。
 - フォルダ名にスペースや特殊文字を含めないこと
@@ -200,6 +200,10 @@ reForge本体の**コミットハッシュ値**は、下図を参考にしてreF
 
 ## 📖 更新履歴
 
+### 2026/12/27
+
+- reForge v2のuvサポートを有効にしました。
+
 ### 2026/12/26
 
 - reForge v2用の拡張機能を変更しました。
@@ -221,8 +225,7 @@ reForge本体の**コミットハッシュ値**は、下図を参考にしてreF
 
 ### 2026/12/10
 
-- 更新
-    - venv構築時に[TIPO-extension](https://github.com/KohakuBlueleaf/z-tipo-extension)用のllama-cpp-pythonをインストールするようにしました。
+- venv構築時に[TIPO-extension](https://github.com/KohakuBlueleaf/z-tipo-extension)用のllama-cpp-pythonをインストールするようにしました。
 
 ### 2026/12/9
 
